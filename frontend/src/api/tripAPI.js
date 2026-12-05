@@ -258,6 +258,11 @@ export const tripAPI = {
   },
 
   // Real-time Diagnostics (only consumed by hidden /health page)
+  getBasicHealth: async () => {
+    const response = await apiClient.get('/health');
+    return response.data;
+  },
+
   getDetailedHealth: async (probe = false) => {
     const response = await apiClient.get('/health/detailed', { params: { probe } });
     return response.data;

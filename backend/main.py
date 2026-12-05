@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import re
 import smtplib
 import sys
 import traceback
@@ -86,9 +87,12 @@ else:
         "http://127.0.0.1:3000",
     ]
 
+VERCEL_ORIGIN_REGEX = r"^https://[a-zA-Z0-9-]+\.vercel\.app$"
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=VERCEL_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -99,7 +103,7 @@ api_router = APIRouter(prefix="/api")
 
 def _cors_headers(request: Request) -> Dict[str, str]:
     origin = request.headers.get("Origin", "")
-    if origin in ALLOWED_ORIGINS:
+    if origin in ALLOWED_ORIGINS or re.match(VERCEL_ORIGIN_REGEX, origin):
         allow_origin = origin
     else:
         allow_origin = ALLOWED_ORIGINS[0]

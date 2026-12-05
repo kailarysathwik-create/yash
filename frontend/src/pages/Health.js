@@ -64,6 +64,32 @@ const Health = () => {
       setClientRtt(Math.round(performance.now() - t0));
       setSnapshot(data);
     } catch (err) {
+      if (err.response?.status === 404) {
+        // Fallback probe for basic /api/health when deployed Render backend is still on legacy version
+        try {
+          const tBasic = performance.now();
+          const basic = await tripAPI.getBasicHealth();
+          setClientRtt(Math.round(performance.now() - tBasic));
+          setSnapshot({
+            status: 'partial',
+            version: basic.version || 'legacy',
+            timestamp: new Date().toISOString(),
+            system: {},
+            services: {},
+          });
+          setSseState('unsupported');
+          setErrorMsg(
+            `Backend is online (${basic.version || 'legacy'}), but /api/health/detailed & SSE stream are not deployed on ${BACKEND_URL} yet. Redeploy backend/ on Render to unlock full telemetry.`
+          );
+          if (eventSourceRef.current) {
+            eventSourceRef.current.close();
+            eventSourceRef.current = null;
+          }
+          return;
+        } catch {
+          // fall through to generic unreachable message
+        }
+      }
       setErrorMsg(err.response?.data?.detail || err.message || 'Backend health probe unreachable');
     } finally {
       setLoading(false);
