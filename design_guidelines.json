@@ -1,0 +1,129 @@
+{
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy)",
+  "design_philosophy": "A clean, reassuring, and premium tool for travel agencies. Uses generous spacing, earthy tones to evoke the feeling of natural landscapes, and crisp typography. The user journey is presented as a seamless horizontal progression (sliding sections) to reduce cognitive load while building complex itineraries.",
+  "colors": {
+    "background": {
+      "primary": "#F7F5F0",
+      "secondary": "#FFFFFF",
+      "tertiary": "#E8E6E1"
+    },
+    "text": {
+      "primary": "#1C2B23",
+      "secondary": "#5A6B5D",
+      "accent": "#D96C4A"
+    },
+    "border": {
+      "default": "#E8E6E1",
+      "focus": "#7BA4A8"
+    },
+    "brand": {
+      "primary": "#D96C4A",
+      "primary_hover": "#C55B39",
+      "secondary": "#7BA4A8",
+      "secondary_hover": "#658D91"
+    },
+    "status": {
+      "success": "#4A7C59",
+      "warning": "#E6B861",
+      "error": "#C94A4A"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-light text-[#1C2B23]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium text-[#1C2B23]",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium text-[#1C2B23]",
+      "h4": "text-lg sm:text-xl font-medium text-[#1C2B23]",
+      "body": "text-base leading-relaxed text-[#5A6B5D]",
+      "small": "text-sm text-[#5A6B5D]",
+      "label": "text-xs tracking-[0.2em] uppercase font-bold text-[#7BA4A8]"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_padding": "py-20 md:py-32",
+    "component_padding": "p-6 md:p-8",
+    "border_radius": {
+      "card": "rounded-2xl",
+      "button": "rounded-full",
+      "input": "rounded-lg"
+    },
+    "grid_strategy": {
+      "itinerary": "grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
+    }
+  },
+  "surfaces_and_micro_themes": {
+    "cards": "bg-white border border-[#E8E6E1] rounded-2xl p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#D96C4A]/30",
+    "dialog": "bg-white border border-[#E8E6E1] rounded-3xl p-8 shadow-2xl backdrop-blur-xl",
+    "header": "sticky top-0 z-50 bg-[#F7F5F0]/80 backdrop-blur-xl border-b border-[#E8E6E1]"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#D96C4A] text-white hover:bg-[#C55B39] rounded-full px-8 py-3 font-medium transition-all duration-200",
+      "secondary": "bg-[#F7F5F0] text-[#1C2B23] hover:bg-[#E8E6E1] border border-[#E8E6E1] rounded-full px-8 py-3 font-medium transition-all duration-200",
+      "ghost": "text-[#5A6B5D] hover:text-[#1C2B23] hover:bg-[#E8E6E1]/50 rounded-full px-4 py-2 transition-all duration-200"
+    },
+    "inputs": {
+      "default": "bg-white border border-[#E8E6E1] rounded-lg px-4 py-3 text-[#1C2B23] focus:border-[#7BA4A8] focus:ring-2 focus:ring-[#7BA4A8]/20 transition-all duration-200 placeholder:text-[#5A6B5D]/50"
+    },
+    "labels": "block text-sm font-medium text-[#1C2B23] mb-1.5"
+  },
+  "motion_and_interactions": {
+    "section_transition": "framer-motion slide-in from right with 0.4s ease-out, representing the step-by-step wizard flow",
+    "hover_lift": "hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out",
+    "list_stagger": "staggerChildren: 0.1 for itinerary days"
+  },
+  "flow_architecture": [
+    {
+      "step": 1,
+      "name": "Auth & Org Detail",
+      "description": "Google Auth followed by a clean form on a solid light background for agency details."
+    },
+    {
+      "step": 2,
+      "name": "Hero & Initiation",
+      "description": "Full-width engaging hero banner. CTA 'Book a Trip' opens a bespoke Dialog with inputs: People, Budget, Days, Transport options (icons), Dates."
+    },
+    {
+      "step": 3,
+      "name": "AI Itinerary (Horizontal Slide 1)",
+      "description": "Displays the day-by-day plan in a Bento Grid. Editable text blocks. A prominent right arrow triggers the next section."
+    },
+    {
+      "step": 4,
+      "name": "Transport Selection (Horizontal Slide 2)",
+      "description": "Slide transition into transport matches based on dates. Flight/Train/Cab cards with pricing."
+    },
+    {
+      "step": 5,
+      "name": "Stay Selection (Horizontal Slide 3)",
+      "description": "Slide transition into hotels/stays. Top input for budget adjustment. Displays day-wise stay options as elegant cards."
+    },
+    {
+      "step": 6,
+      "name": "Checkout Options & Tourist Details",
+      "description": "3 Pricing Plans displayed side-by-side. After selection, tourist details form (dynamic rows based on # of people). Final generation of Itinerary Card."
+    }
+  ],
+  "media": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1518132668962-699f644f0b95?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwbGFuZHNjYXBlJTIwbmF0dXJlJTIwdHJhdmVsfGVufDB8fHx8MTc3NDc0ODYwNnww&ixlib=rb-4.1.0&q=85",
+      "description": "Desert mountain under cloudy skies - sets a calm, earthy tone",
+      "usage": "Use as the main hero background with a bg-[#F7F5F0]/40 gradient overlay"
+    },
+    "onboarding_placeholder": {
+      "url": "https://images.unsplash.com/photo-1569849834324-d1450f766a0f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwbGFuZHNjYXBlJTIwbmF0dXJlJTIwdHJhdmVsfGVufDB8fHx8MTc3NDc0ODYwNnww&ixlib=rb-4.1.0&q=85",
+      "description": "Road between trees - minimalist path",
+      "usage": "Use for empty states, 'no trips planned', or lateral panel backgrounds"
+    }
+  },
+  "testing": {
+    "data_testid_rules": "All interactive elements (buttons, inputs, arrows, plan cards) MUST have semantic kebab-case data-testid attributes."
+  },
+  "instructions_to_main_agent": "Implement a seamless sliding step flow for the core journey. Use Framer Motion for sliding between Itinerary -> Transport -> Stay. Use Shadcn components for inputs and dialogs, but strip out their default borders/shadows and apply the styling from the surfaces_and_micro_themes section. Use Phosphor Icons or lucide-react for transport modes. The UI must feel like an agency tool—clean, organic, highly readable. Apply text-[#1C2B23] instead of the generic Tailwind gray/black to maintain the organic tint. Build the hero section overlay as a gradient, not a solid dark overlay, to preserve the image beauty."
+}

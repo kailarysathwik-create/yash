@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 29% 95%;
+  --foreground: 148 21% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 148 21% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 148 21% 14%;
+  --primary: 14 65% 57%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 185 21% 57%;
+  --secondary-foreground: 148 21% 14%;
+  --muted: 43 18% 90%;
+  --muted-foreground: 130 9% 39%;
+  --accent: 185 21% 57%;
+  --accent-foreground: 148 21% 14%;
+  --destructive: 0 54% 54%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 43 18% 89%;
+  --input: 43 18% 89%;
+  --ring: 185 21% 57%;
+  --radius: 1rem;
+}
+
+@layer base {
+  body {
+    background-color: #F7F5F0;
+    color: #1C2B23;
+    font-family: 'Manrope', sans-serif;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(217, 108, 74, 0.09) 0%, transparent 42%),
+      radial-gradient(circle at 88% 14%, rgba(123, 164, 168, 0.13) 0%, transparent 45%),
+      radial-gradient(circle at 50% 96%, rgba(74, 124, 89, 0.07) 0%, transparent 48%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  /* ===========================================================
+     TERRA-AERO GLASS-NEUMORPHISM SYSTEM
+     Tactile limestone clay surfaces + refractive sage/terra glass
+     =========================================================== */
+
+  .neu-clay {
+    background: linear-gradient(145deg, #fcfbf8 0%, #f0ede5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      -8px -8px 20px rgba(255, 255, 255, 0.9),
+      10px 10px 26px rgba(28, 43, 35, 0.08),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+  }
+
+  .neu-clay:hover {
+    box-shadow:
+      -10px -10px 24px rgba(255, 255, 255, 0.95),
+      14px 16px 34px rgba(28, 43, 35, 0.11),
+      inset 1px 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  .neu-inset {
+    background: #EFECE4;
+    border: 1px solid rgba(28, 43, 35, 0.07);
+    box-shadow:
+      inset 4px 4px 10px rgba(28, 43, 35, 0.07),
+      inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+    transition: all 0.25s ease;
+  }
+
+  .neu-inset:focus-within,
+  .neu-inset:focus {
+    background: #FFFFFF;
+    border-color: rgba(123, 164, 168, 0.65);
+    box-shadow:
+      inset 2px 2px 6px rgba(28, 43, 35, 0.04),
+      0 0 0 3px rgba(123, 164, 168, 0.18);
+  }
+
+  .terra-glass {
+    background: rgba(255, 253, 249, 0.72);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow:
+      0 20px 50px -15px rgba(28, 43, 35, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .sage-glass {
+    background: rgba(123, 164, 168, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(123, 164, 168, 0.26);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .obsidian-glass {
+    background: rgba(20, 31, 25, 0.78);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid rgba(217, 108, 74, 0.22);
+    box-shadow:
+      0 24px 60px -15px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Backward-compatible class aliases mapped to Terra-Aero system */
+  .glass {
+    @apply terra-glass;
+  }
+
+  .glass-card {
+    @apply neu-clay;
+  }
+
+  .glass-input {
+    @apply neu-inset text-[#1C2B23] placeholder:text-[#5A6B5D]/50 rounded-2xl outline-none;
+  }
+
+  .glass-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#1C2B23] via-[#D96C4A] to-[#7BA4A8];
+  }
+
+  .taskbar-glass {
+    background: rgba(255, 253, 249, 0.76);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 20px 45px -12px rgba(28, 43, 35, 0.18),
+      -4px -4px 12px rgba(255, 255, 255, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border-radius: 9999px;
+  }
+
+  /* Perforated Boarding-Pass Card */
+  .boarding-pass {
+    position: relative;
+    background: linear-gradient(145deg, #ffffff 0%, #f4f1ea 100%);
+    border: 1px solid #e5e1d7;
+    box-shadow:
+      -6px -6px 16px rgba(255, 255, 255, 0.85),
+      10px 12px 28px rgba(28, 43, 35, 0.09);
+  }
+
+  .boarding-divider {
+    position: relative;
+    border-top: 2px dashed rgba(28, 43, 35, 0.12);
+  }
+
+  .boarding-divider::before,
+  .boarding-divider::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background-color: #F7F5F0;
+    box-shadow: inset 2px 2px 5px rgba(28, 43, 35, 0.08);
+  }
+
+  .boarding-divider::before {
+    left: -11px;
+  }
+
+  .boarding-divider::after {
+    right: -11px;
+  }
+
+  /* 3D Magnetic Lift */
+  .card-3d-wrapper {
+    perspective: 1800px;
+  }
+
+  .card-3d {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+    transform-style: preserve-3d;
+  }
+
+  .card-3d:hover {
+    transform: translateY(-6px) rotateX(2deg) rotateY(-1deg);
+    box-shadow:
+      -10px -10px 24px rgba(255, 255, 255, 0.95),
+      16px 22px 40px rgba(28, 43, 35, 0.12);
+  }
+
+  /* Stamp Seal Badge */
+  .stamp-seal {
+    border: 2px solid currentColor;
+    letter-spacing: 0.22em;
+    transform: rotate(-4deg);
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+}
+
+/* Custom Animations */
+@keyframes topo-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.03);
+  }
+}
+
+@keyframes float-organic {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.2deg);
+  }
+}
+
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.animate-topo {
+  animation: topo-drift 18s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-organic 9s ease-in-out infinite;
+}
+
+.animate-radar {
+  animation: radar-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.pulse-bg {
+  animation: topo-drift 14s ease-in-out infinite;
+}
